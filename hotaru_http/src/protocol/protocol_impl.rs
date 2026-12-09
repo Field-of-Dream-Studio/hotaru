@@ -219,7 +219,11 @@ where
         );
         ctx.install_channel(channel.clone());
 
-        match endpoint.run(ctx).await {
+        let result = match ctx.request_check(&endpoint) {
+            Ok(()) => endpoint.run(ctx).await,
+            Err(error) => Err(error),
+        };
+        match result {
             Ok(ctx) => {
                 let response = ctx.response;
                 let keep_alive = request_keep_alive && response.is_keep_alive();

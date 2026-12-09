@@ -223,6 +223,10 @@ impl HttpMeta {
         buffer: &'a [u8],
         config: &HttpSafety,
     ) -> Option<(Vec<&'a str>, usize)> {
+        // An empty trailer block ends here, even if the next head is buffered.
+        if buffer.starts_with(b"\r\n") {
+            return Some((Vec::new(), 2));
+        }
         // Look for the end of headers marker (double CRLF)
         let mut i = 0;
         while i + 3 < buffer.len() {

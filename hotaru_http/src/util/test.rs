@@ -336,26 +336,27 @@ mod security_tests {
     }
 
     #[tokio::test]
-    async fn test_chunked_zero_size_not_last() {
-        use crate::message::header::HeaderError;
-        use crate::message::meta::MetaError;
-        use crate::protocol::HttpError;
+    async fn test_chunked_zero_size_ends_body_before_invalid_following_message() {
+        use crate::util::streamed::Streamed;
 
         let mut meta = HttpMeta::new(Default::default(), crate::message::header::HeaderMap::new());
         meta.header
             .insert("transfer-encoding".to_string(), "chunked".into());
         let safety = HttpSafety::default();
 
-        // Zero-size chunk followed by more data (invalid)
+        // The zero chunk ends this body; the remaining chunk syntax is an
+        // invalid next request and must not be consumed as trailers.
         let body_data = b"0\r\n\r\n5\r\nhello\r\n0\r\n\r\n";
         let cursor = Cursor::new(body_data.to_vec());
         let mut reader = TokioIo::new(BufReader::new(cursor));
-        let result = HttpBody::read_buffer(&mut reader, &mut meta, &safety).await;
+        let body = HttpBody::read_buffer(&mut reader, &mut meta, &safety)
+            .await
+            .unwrap();
+        assert!(matches!(body, HttpBody::Buffer { data, .. } if data.is_empty()));
+        let next = HttpMeta::from_request_stream(&mut reader, &safety, false).await;
         assert!(matches!(
-            result,
-            Err(HttpError::Meta(MetaError::Header(HeaderError::ParseError(
-                _
-            ))))
+            next,
+            Err(Streamed::Err(MetaError::StartLine(StartLineError::Unrecognised)))
         ));
     }
 
