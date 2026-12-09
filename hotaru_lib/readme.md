@@ -18,7 +18,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-hotaru_lib = { version = "0.8.6", features = ["url_encoding", "compression"] }
+hotaru_lib = { version = "0.8.7", features = ["url_encoding", "compression"] }
 ```
 
 ## Feature Flags

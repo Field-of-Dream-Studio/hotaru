@@ -2,7 +2,7 @@ The Hotaru 0.8 era starts from 23/May/2026.
 
 # Hotaru Web Framework
 
-![Latest Version](https://img.shields.io/badge/version-0.8.6-brightgreen)
+![Latest Version](https://img.shields.io/badge/version-0.8.7-brightgreen)
 [![Crates.io](https://img.shields.io/crates/v/hotaru)](https://crates.io/crates/hotaru)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
 
@@ -107,7 +107,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-hotaru = "0.8.6"
+hotaru = "0.8.7"
 ```
 
 ### Optional Features
@@ -191,7 +191,7 @@ endpoint! {
 
 ```toml
 [dependencies]
-hotaru = { version = "0.8.6", default-features = false, features = [
+hotaru = { version = "0.8.7", default-features = false, features = [
     "trans", "auto-reg", "http", "tokio", "full_regex", "template"
 ] }
 ```
@@ -280,12 +280,12 @@ pub fn get_user<HTTP>() {
 
 - With the default `auto-reg` feature, generated endpoint/outpoint definitions bind during startup. Without it, bind their constructors explicitly with `App::bind` or `Blueprint::bind`.
 - `trans` form: brace syntax `{}` with doc comments inside the block; angle-bracket body defaults to `req`. Optional fn-style `pub fn name(req: HTTP) { ... }` is also accepted.
-- Remaining readme examples use `trans`. To switch, set `default-features = false` on the `hotaru` dependency and turn on the flavor you want, e.g. `hotaru = { version = "0.8.6", default-features = false, features = ["semi-trans", "auto-reg", "http", "tokio"] }`. Cargo feature unification would otherwise keep `trans` on alongside it; remember to re-add `auto-reg`, `http`, and `tokio` when those defaults are wanted.
+- Remaining readme examples use `trans`. To switch, set `default-features = false` on the `hotaru` dependency and turn on the flavor you want, e.g. `hotaru = { version = "0.8.7", default-features = false, features = ["semi-trans", "auto-reg", "http", "tokio"] }`. Cargo feature unification would otherwise keep `trans` on alongside it; remember to re-add `auto-reg`, `http`, and `tokio` when those defaults are wanted.
 - See `macro_ra.md` for syntax details. Analyzer support is planned.
 
 ### Middleware
 
-Attach a middleware to a protocol via the `ProtocolBuilder`. Add `htmstd = "0.8.6"` to your `Cargo.toml` for the bundled middleware library:
+Attach a middleware to a protocol via the `ProtocolBuilder`. Add `htmstd = "0.8.7"` to your `Cargo.toml` for the bundled middleware library:
 
 ```rust
 use htmstd::CookieSession;
@@ -387,7 +387,15 @@ Hotaru is built on a modular architecture:
 
 ## Changelog
 
-### 0.8.6 (Current)
+### 0.8.7 (Current)
+
+- Enforces the resolved `HttpSafety` limits before endpoint middleware and handlers run, including the actual buffered size of chunked request bodies.
+- Rejects malformed request lines instead of falling back to `GET /`, rejects invalid method bytes while preserving extension methods, and rejects malformed header field lines before framing.
+- Requires a valid `Host` header on HTTP/1.1 requests and answers unsupported HTTP versions with `505 HTTP Version Not Supported`.
+- Derives `Content-Length` after content coding, stages length/transfer metadata until body preparation succeeds, and writes real HTTP/1 chunk framing.
+- Generates a `Date` header on server responses that do not already set one.
+
+### 0.8.6
 
 - Rejects ambiguous HTTP/1 request framing, including conflicting `Content-Length` values and `Content-Length` combined with `Transfer-Encoding`.
 - Rejects oversized lengths and chunk-size accumulation overflow before they can cross configured `HttpSafety` limits.
