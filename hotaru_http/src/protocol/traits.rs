@@ -12,6 +12,4 @@ pub use super::protocol_impl::{DefaultHttpTransport, HTTP, Http1Protocol, Http1T
 #[cfg(feature = "tls")]
 pub use super::protocol_impl::{HTTPS, Http1TlsProtocol};
 pub use crate::channel::{Http1Channel, HttpChannel};
-pub use crate::message::response::response_templates::{
-    error_response as error_response_from, not_found_response,
-};
+pub use super::helpers::{error_response_from, not_found_response};

@@ -285,6 +285,11 @@ impl<TS: TransportSpec> HttpContext<TS> {
         if content_length > config.effective_body_size() as u64 {
             return Err(HttpError::Body(BodyError::TooLarge));
         }
+        if let HttpBody::Buffer { data, .. } = &self.request.body
+            && !config.check_body_size(data.len())
+        {
+            return Err(HttpError::Body(BodyError::TooLarge));
+        }
         if !config.check_method(&self.request.meta.method()) {
             return Err(HttpError::MethodNotAllowed);
         }
