@@ -45,7 +45,7 @@ corresponding sources are [`report.tex`](./report.tex) and
 [`report_sup.tex`](./report_sup.tex).
 
 Complete one cover sheet for each PR for which an Update Report is required or
-voluntarily submitted. The route table in
+voluntarily submitted. The record requirements in
 [POLICY.md](../../POLICY.md#applicability-and-required-records)
 determines whether the report is required, optional, or outside the governed
 procedure.
@@ -56,9 +56,8 @@ procedure.
 - **Repository, PR number, and target branch:** identify the exact PR.
 - **PR author:** the PR owner responsible for the complete submitted change,
   even when it preserves work authored by other contributors.
-- **Reviewer:** the reviewer assigned under the review order and any applicable
-  designation rule in
-  [POLICY.md Chapter 2](../../POLICY.md#2-roles-and-ownership).
+- **Reviewer:** the reviewer selected under
+  [Review assignment](../../POLICY.md#review-assignment).
 - **Families and Components:** every affected short name from
   [GOVERNANCE.md](../../GOVERNANCE.md). Do not collapse a cross-family or
   multi-component PR into one value.
@@ -71,7 +70,8 @@ procedure.
   answer is `Yes`, select every applicable category: Design, Code, and Tests.
   Documentation-only AI assistance is outside AI usage. This disclosure
   concerns the PR work; the report itself must still be completed without AI
-  assistance.
+  assistance. See the [AI-declaration policy](../../POLICY.md#5-ai-declarations)
+  for disclosure requirements.
 
 Complete the declaration and signature only after every detail page is
 complete.
@@ -101,14 +101,15 @@ Mechanical or substantially equivalent non-Rust units without independent
 design decisions may be grouped, and every grouped path and unit must be
 listed.
 
-For a voluntarily submitted consolidated `theme/xxx`-to-`master` report, each
-entry instead covers the smallest distinct integration decision or risk. It
-must identify the merge residual or integration seam, link the constituent PRs
-and reports, explain how integration was performed, and justify the resolution
-and its risks. Do not reproduce constituent definition-level entries. The
-required report for the permitted final `master`-to-`theme/xxx` sync uses the
-same integration-focused entry model and identifies the relevant changes
-already reviewed on `master`.
+For a consolidated `theme/xxx`-to-`master` report, give an overview of all work
+in the theme, with one entry per general idea or module. Name each idea,
+explain what changed and why, and state how it was checked. The form does not
+need a list of every PR or definition. Keep the PR list in the final PR.
+
+The required report for the permitted final `master`-to-`theme/xxx` sync retains
+its existing integration-decision and risk model, including identification of
+relevant changes already reviewed on `master`. Personal-branch and nested-theme
+reports retain their definition-level rules.
 
 For a PR using Trivial Update direct approval, every otherwise required Update
 Report remains required. The entire PR may be grouped into one detail entry.
@@ -136,8 +137,9 @@ validation.
   of." Use a full trait path when necessary. For non-Rust work, use the
   repository-relative file path and identify the section, key, table, job,
   step, or other unit when the file contains more than one unit. For a
-  consolidated theme report, identify the integration seam or merge residual
-  instead.
+  consolidated `theme/xxx`-to-`master` report, name the general idea or module.
+  For the permitted final `master`-to-theme sync, identify the integration seam
+  or merge residual instead.
 - **Change type:** select every accurate printed type. `New definition` covers
   a newly added module, function, method, type, trait, macro, constant, or
   static. If none is accurate, write the actual type beside the field.
@@ -165,9 +167,8 @@ question sheet are complete.
 
 - **Project, repository, PR number, target branch, and PR author:** identify
   the exact PR and its owner.
-- **Reviewer:** the independent reviewer assigned under the applicable review
-  order and any designation rule in
-  [POLICY.md Chapter 2](../../POLICY.md#2-roles-and-ownership).
+- **Reviewer:** the reviewer selected under
+  [Review assignment](../../POLICY.md#review-assignment).
 - **Families and Components:** every affected short name from
   [GOVERNANCE.md](../../GOVERNANCE.md).
 - **Reviewer role:** select the Maintainer role under which the reviewer is

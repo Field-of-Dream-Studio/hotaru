@@ -119,6 +119,17 @@ authorship remains credited.
 This route lowers the cost of contributing or handing off work; it does not
 bypass the quality gates for `theme/xxx` or `master`.
 
+#### Static-resource hosting route
+
+Use Hotaru's `asset` branch for images and other static media, as defined in
+[the asset branch section](./GOVERNANCE.md#asset-branch).
+A Project Maintainer
+or their designated uploaders maintain that resource-focused branch. Reference
+the resources by URL and keep code, build configuration, and governance changes
+on their normal integration routes. The asset branch is not merged into
+`theme/xxx` or `master`. An orphan resource-only branch is a suitable initial
+layout; its README should explain the directory layout and upload ownership.
+
 #### Governed integration route
 
 To submit work directly for canonical or theme integration, create a personal
@@ -126,8 +137,8 @@ working branch and target either an open `theme/xxx` branch or `master`. If you
 own a nested theme, target its parent theme. Final theme and permitted
 `master`-sync PRs use their existing branches. Look up every affected Family,
 Component, maintainer, and AI tier in [GOVERNANCE.md](./GOVERNANCE.md). Identify
-the assigned reviewer from the review order in
-[POLICY.md Chapter 2](./POLICY.md#2-roles-and-ownership) and note every required
+the reviewer for the target branch in
+[Review assignment](./POLICY.md#review-assignment) and note every required
 cross-family approval.
 
 These records apply:
@@ -137,7 +148,7 @@ These records apply:
 | Personal working branch to `theme/xxx` | Required | Required |
 | Personal working branch to `master` | Required | Required |
 | Nested theme branch to its parent theme | Required | Required |
-| `theme/xxx` directly to `master` | Optional | Required |
+| `theme/xxx` directly to `master` | Required: overview of the whole theme | Required |
 | `master` to `theme/xxx` for the permitted final sync | Required | Required |
 
 Each QA review record uses Live QA or, when the entire PR qualifies under
@@ -158,9 +169,13 @@ from semantic changes. Aim for approximately ten Update Report units in a
 personal-branch PR. Split independent changes whenever each resulting branch
 can still pass its checks.
 
-Write clear commit messages, add tests for new behavior, and update
-documentation when an API or contract changes. Do not commit directly to
-`theme/xxx` or `master`.
+Write clear commit messages about the technical change, add tests for new
+behavior, and update documentation when an API or contract changes. Keep
+AI-use declarations and AI-tool/co-author notices out of commit messages and
+trailers; disclose applicable AI assistance in the Update Report instead.
+Preserve accurate human authorship and sign-off credit. Do not rewrite existing
+published history solely to remove older AI-use declarations. Do not commit
+directly to `theme/xxx` or `master`.
 
 ### 3. Validate the proposed branch state
 
@@ -203,15 +218,20 @@ needed. Follow the
 [Update Report specification](./governance/forms/README.md#update-report).
 
 For a personal-branch or nested-theme PR, create an entry for each report unit
-and list every unit in a permitted group. For a voluntary consolidated
-theme report or the permitted final `master`-to-theme sync, record integration
-decisions and risks instead of repeating definition-level entries already
-reviewed in constituent PRs or on `master`.
+and list every unit in a permitted group.
+
+For a consolidated `theme/xxx`-to-`master` report, give an overview of all work
+in the theme, with one entry per general idea or module. Explain what changed,
+why, and how it was checked. The form does not need a list of every PR or
+definition. Keep PR links and author details in the final PR.
+
+For the permitted final `master`-to-theme sync, retain the existing
+integration-decision and risk entries identifying relevant changes already
+reviewed on `master`.
 
 Complete every page by hand in ink and without AI assistance. Sign the cover
 only after the detail pages are complete, then make the complete report
-available to the assigned reviewer before review. A final
-`theme/xxx`-to-`master` PR may omit its optional consolidated report entirely.
+available to the assigned reviewer before review.
 
 For an eligible Trivial Update, a required report remains required but may
 group the entire PR as one unit. Record only the changed scope, classification,
@@ -242,8 +262,8 @@ git show --remerge-diff <merge-commit>
 ```
 
 The first command must produce no direct theme commits. For a cross-family
-or multi-component PR, follow the designation rule in
-[POLICY.md Chapter 2](./POLICY.md#2-roles-and-ownership): the assigned
+or multi-component PR, follow the rules in
+[Review assignment](./POLICY.md#review-assignment): the assigned
 reviewer leads and keeps the record. For Live QA, other affected maintainers
 may co-question within their areas.
 With the assigned reviewer's consent, a Maintainer or project Contributor may
@@ -290,8 +310,10 @@ authority. Unresolved required changes block the merge.
 ### 9. Obtain approval and merge
 
 Confirm required reports, CI, independent approval, an approving QA record, and
-all cross-family approvals. A maintainer cannot be the sole approver of their
-own change.
+all cross-family approvals. The PR author cannot approve their own PR.
+
+Any Project Maintainer may merge a final `theme/xxx`-to-`master` PR after all
+required checks and approvals pass, even if they authored it or a staged PR.
 
 Merge personal-branch and nested-theme PRs into `theme/xxx` with merge commits
 that preserve authorship; do not squash them. A theme may sync from `master`
