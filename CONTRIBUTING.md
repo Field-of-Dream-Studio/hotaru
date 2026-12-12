@@ -2,19 +2,6 @@
 
 Thank you for your interest in contributing to Hotaru. We're excited to build this framework together with the community.
 
-## Development Status
-
-Hotaru is currently in active development (0.8.x). The following areas are still being built:
-
-### In Development
-
-- **Homepage (fds.rs)** - Our official website is under construction
-- **Tutorial & Documentation** - Comprehensive guides and examples are being written
-- **API Documentation** - Detailed docs for all public APIs
-- **Example Projects** - Real-world application examples
-- **Backend crate documentation** - Tokio runtime/IO backends now live outside `hotaru_core`, and the feature model needs clear user-facing examples
-- **Embedded / no_std support** - Core is being prepared for no_std targets; embedded-io adapters are experimental and real Embassy wiring is deferred
-
 ## How You Can Help
 
 We welcome contributions in the following areas:
@@ -52,42 +39,6 @@ We welcome contributions in the following areas:
 - **QQ Group**: 860691370
 - **Join FDS**: https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAC6BwJ5UQ0lQUzdMTjhGR1g3SElLTFdHQUlJV0hFMS4u
 
-## Areas Needing Help
-
-### High Priority
-1. **Tutorial Documentation** - Step-by-step guides for:
-   - Basic HTTP server setup
-   - Middleware creation and usage
-   - Session management
-   - Custom protocol implementation
-   - Custom `TransportSpec` / `RuntimeSpec` implementations
-   - Feature selection (`tokio`, `io_futures`, `io_embedded`, `spawn_send`, `spawn_local`)
-
-2. **Homepage Development** - Help build fds.rs:
-   - Landing page design
-   - Documentation hosting
-   - Interactive examples
-   - API reference browser
-
-3. **Example Applications**:
-   - Blog/CMS system
-   - REST API backend
-   - Real-time chat application
-   - File sharing service
-   - Authentication & authorization examples
-
-### Medium Priority
-4. **Performance Benchmarks**
-   - Compare with other Rust frameworks
-   - Identify optimization opportunities
-   - Create benchmark suite
-
-5. **Testing**
-   - URL routing edge cases
-   - Middleware chain testing
-   - Integration tests
-   - Feature-matrix checks for default Tokio, no-default facade builds, and core-only builds
-
 ## Pull request workflow
 
 This is the contributor-facing workflow derived from
@@ -116,19 +67,10 @@ and take responsibility for understanding the contributed work and for its
 validation, required records, review, QA, and approvals. The original author's
 authorship remains credited.
 
-This route lowers the cost of contributing or handing off work; it does not
-bypass the quality gates for `theme/xxx` or `master`.
-
 #### Static-resource hosting route
 
 Use Hotaru's `asset` branch for images and other static media, as defined in
 [the asset branch section](./GOVERNANCE.md#asset-branch).
-A Project Maintainer
-or their designated uploaders maintain that resource-focused branch. Reference
-the resources by URL and keep code, build configuration, and governance changes
-on their normal integration routes. The asset branch is not merged into
-`theme/xxx` or `master`. An orphan resource-only branch is a suitable initial
-layout; its README should explain the directory layout and upload ownership.
 
 #### Governed integration route
 
@@ -141,25 +83,9 @@ the reviewer for the target branch in
 [Review assignment](./POLICY.md#review-assignment) and note every required
 cross-family approval.
 
-These records apply:
-
-| Source and target | Update Report | QA review record |
-| --- | --- | --- |
-| Personal working branch to `theme/xxx` | Required | Required |
-| Personal working branch to `master` | Required | Required |
-| Nested theme branch to its parent theme | Required | Required |
-| `theme/xxx` directly to `master` | Required: overview of the whole theme | Required |
-| `master` to `theme/xxx` for the permitted final sync | Required | Required |
-
 Each QA review record uses Live QA or, when the entire PR qualifies under
 Policy, Trivial Update direct approval. Trivial Update waives only the live
 session and supplementary question sheets.
-
-If you are a Contributor and cannot own the required report or, when Live QA is
-required, answer it, ask another Contributor or Maintainer to carry the work
-from their personal working branch. They become the PR owner and take
-responsibility for every included change and record; your original authorship
-remains credited.
 
 ### 2. Prepare a reviewable change
 
@@ -266,9 +192,6 @@ or multi-component PR, follow the rules in
 [Review assignment](./POLICY.md#review-assignment): the assigned
 reviewer leads and keeps the record. For Live QA, other affected maintainers
 may co-question within their areas.
-With the assigned reviewer's consent, a Maintainer or project Contributor may
-join as a co-reviewer to learn the QA process, even before becoming familiar
-with the repository. The assigned reviewer continues to lead the QA.
 
 ### 7. Complete the QA review
 
@@ -279,10 +202,6 @@ For Live QA, meet on a real-time platform and attach at least one copy of
 [`qa_sup.pdf`](./governance/forms/qa_sup.pdf), with additional copies as needed.
 The PR owner answers without AI assistance and does not complete the QA record.
 The questioner completes the record by hand in ink and without AI assistance.
-Questions should follow risk and understanding rather than mechanically
-matching one question to each report entry. Select one final decision. Further
-QA requires a new round and record; a decision to close prevents merge and ends
-that PR.
 
 For Trivial Update direct approval, do not hold a live session or attach
 question sheets. The reviewer completes both fixed pages, records why the
@@ -394,9 +313,3 @@ For framework code style and formatting requirements, see
 ## License
 
 By contributing to Hotaru, you agree that your contributions will be licensed under the MIT License.
-
-## Thank You
-
-Your contributions make Hotaru better for everyone. Whether you fix a typo, write documentation, or implement a major feature, every contribution is valuable.
-
-Let's build something great together.
