@@ -1,6 +1,6 @@
 # FDS Code Governance Policy
 
-**Effective 2026.08.19**
+**Effective 2026.12.27**
 
 ## 1. Scope and purpose
 
@@ -31,43 +31,9 @@ Component Maintainers, publish public family rules, and delegate ordinary
 merges. Component Maintainers follow those rules. Family rules may not conflict
 with FDS or project-wide policy, the license, the Code of Conduct, security
 rules, or required CI.
-No maintainer may solely approve their own change; every affected family must
+No maintainer may approve their own PR; every affected family must
 approve a cross-family change. Questions escalate through Component, Family,
 and Project Maintainers.
-
-### Review assignment
-
-| PR owner | Assigned reviewer |
-| --- | --- |
-| Contributor, Reviewer, or Steward | Responsible Component Maintainer |
-| Component Maintainer | Responsible Family Maintainer |
-| Family Maintainer | Project Maintainer |
-| Project Maintainer | A different Family Maintainer who did not author the change and understands the affected work |
-
-“Assigned reviewer” in this policy is a functional designation for one PR. It
-does not appoint the person to the formal Reviewer or Steward role.
-When the PR owner holds more than one role, apply the table using the highest
-role that is applicable to any affected scope of the PR.
-
-For project-level work without a Component assignment, the Project Maintainer
-is the authority and assigned reviewer; the final row applies when they own the
-PR.
-If the standard assignee authored any reviewed work or otherwise cannot act
-independently, a qualified non-author Maintainer who understands the affected
-work must replace them. If the standard assignee is the Project Maintainer,
-apply the final row of the table and assign a different Family Maintainer;
-otherwise, the next higher eligible authority designates the replacement. Only
-a Maintainer may be the assigned reviewer. When several Maintainers qualify,
-their lowest common higher authority designates the reviewer. For Live QA, the
-assigned reviewer is the questioner and others may co-question. This does not
-replace affected-family approval or grant project authority to a Family
-Maintainer reviewing the Project Maintainer.
-
-With the assigned reviewer's consent, a Maintainer or project Contributor may
-join as a co-reviewer to learn the QA process and prepare to conduct QA
-independently in the future. A co-reviewer need not yet be familiar with the
-repository. The assigned reviewer continues to lead the QA and remains
-responsible for the review and record.
 
 ### Branch definitions
 
@@ -90,13 +56,7 @@ policy exception.
 
 ### Applicability and required records
 
-| Source and target | Update Report | QA review record |
-| --- | --- | --- |
-| Personal working branch to `theme/xxx` | Required | Required |
-| Personal working branch to `master` | Required | Required |
-| Nested theme branch to its parent theme | Required | Required |
-| `theme/xxx` directly to `master` | Not required; may be submitted voluntarily | Required |
-| `master` to `theme/xxx` for the permitted final sync | Required | Required |
+All PRs to `theme/xxx` or `master` require an Update Report and a QA review record.
 
 Each required QA review record uses exactly one review type: Live QA, or
 Trivial Update direct approval when the entire PR is eligible under this
@@ -105,9 +65,9 @@ sheets. It does not waive an Update Report required by the table, independent
 review, applicable CI, affected-family approval, the completed and signed fixed
 QA record pages, or record retention.
 
-Personal-to-personal merges are outside this procedure. These routes never
-permit self-approval or waive affected-family approval.
-Using [GOVERNANCE.md](./GOVERNANCE.md) and Chapter 2, the PR owner identifies
+Personal-to-personal merges are outside this procedure. When the work is
+later submitted to `theme/xxx` or `master`, all requirements here apply.
+Using [GOVERNANCE.md](./GOVERNANCE.md) and this policy, the PR owner identifies
 every scope, AI tier, reviewer, and approval. A Contributor may transfer work
 to another Contributor's or Maintainer's personal branch; authorship remains,
 but PR and record responsibility transfers.
@@ -135,25 +95,46 @@ The PR owner is responsible for the accuracy and judgment in every required or
 voluntary report, must understand its covered work, and completes it by hand in
 ink without AI assistance before giving it to the assigned reviewer. Ordinary
 and nested-theme entries cover the smallest independent design decision; units
-without one may be grouped. Voluntary final-theme reports and required final
-`master` sync reports cover integration decisions and risks without repeating
-previously reviewed entries. The
+without one may be grouped.
+
+A consolidated `theme/xxx`-to-`master` Update Report gives
+an overview of all work in the theme, with one entry per general
+idea or module. Explain each idea, why it was chosen, and how it was checked.
+The form does not need a list of every PR or definition. Keep the required
+PR links and author details in the final PR.
+
+The required report for the permitted final `master`-to-theme sync retains the
+integration-decision and risk model. The
 [form specification](./governance/forms/README.md) defines units, grouping,
 fields, notation, and completion.
 
-For a PR using Trivial Update direct approval, every Update Report required by
-the applicability table remains required. The report may group the entire PR as
-one unit and record only the essential material needed to identify the changed
-scope, classify the trivial work, explain why semantics and contracts are
-not altered, and state the relevant validation. It may not omit information
-needed to determine eligibility or understand the change.
+For a Trivial Update, one report entry may cover the whole PR. State its
+scope, why it qualifies, and how it was checked.
 
 ### Independent review and QA review types
 
-The assigned reviewer must independently review the PR, its validation, and
-every required or voluntarily submitted report. The reviewer must understand
-the work covered by the QA record and is responsible for the accuracy and
-technical judgment recorded in it. For a final
+#### Review assignment
+
+| PR target | Who reviews and conducts QA |
+| --- | --- |
+| `master` | Project Maintainer |
+| `theme/xxx` | Responsible Component or Family Maintainer |
+| Other | Follow the branch owner's rules; this procedure does not apply |
+
+The reviewer must understand the work and must not be the PR author.
+For a PR from a theme branch, authors of child PRs may review and approve it.
+For other governed PRs, the reviewer must not have authored the reviewed work.
+
+"Assigned reviewer" means the reviewer for this PR, not an appointment to
+the formal Reviewer or Steward role.
+
+With the assigned reviewer's consent, a Maintainer or project Contributor may
+join as a co-reviewer to learn the QA process. A co-reviewer need not already
+know the repository.
+
+The assigned reviewer independently checks the whole PR, its validation,
+and all submitted Update Reports. They lead the review and are responsible
+for the QA record's accuracy and technical judgment. For a final
 `theme/xxx`-to-`master` PR, the review must also establish all of the following:
 
 1. **Record completeness:** the theme history contains no unaccounted-for
@@ -164,20 +145,14 @@ technical judgment recorded in it. For a final
 3. **Integration seams:** interactions among staged changes have been reviewed,
    and the final theme state has passed full CI.
 
-The assigned reviewer leads the review and keeps every QA record. For Live QA,
-the reviewer prepares questions privately, acts as the questioner, and may be
-joined by affected maintainers co-questioning within their areas under the
-designation rule in Chapter 2.
-
 #### Live QA
 
-QA must occur live on a real-time meeting platform. The PR owner answers
-without AI assistance and must not complete the QA record. The questioner
-completes the record by hand in ink and without AI assistance. QA is
-question-oriented and risk-based rather than report-unit-oriented: one
-question may cover several related units, and one unit may receive several
-questions. The questioner may probe any area, including understanding beyond
-doubts recorded by the PR owner, and signs the completed record.
+The assigned reviewer prepares questions privately and leads QA on a
+real-time meeting platform. Other affected maintainers may co-question within
+their areas. The PR owner answers without AI assistance and does not complete
+the record. The reviewer writes and signs it by hand in ink without AI
+assistance. Questions are based on risk, may go beyond the report, and need
+not match report entries one by one.
 
 Each Live QA round uses a separate QA record containing both fixed pages and at
 least one supplementary question sheet. The questioner selects exactly one
@@ -233,10 +208,6 @@ assigned reviewer for a new independent review and applicable QA record.
 The assigned reviewer uploads the completed QA record through the pull
 request's review function. It must not be posted as an ordinary comment.
 
-The form specification defines the QA fields, question-entry semantics, and
-completion method. It may not limit the reviewer's scope, waive independent
-review, or expand Trivial Update eligibility beyond this policy.
-
 ### Findings, approval, and merge
 
 The PR owner must resolve every required finding and update any affected
@@ -245,10 +216,12 @@ and an unresolved finding blocks merge. Before merge, the responsible
 authorities confirm required reports, CI, independent and cross-family
 approval, and a completed QA record whose review type and outcome permit merge.
 
+Any Project Maintainer may merge a final `theme/xxx`-to-`master` PR after all
+requirements above are met, even if they authored it or a staged PR.
+
 Theme branches accept only authorship-preserving merge commits from personal
 or nested-theme PRs and one final PR-based merge commit from `master`; squash
-merges are forbidden. Merge follows completed review and an approving QA
-record.
+merges are forbidden.
 
 ### Record retention
 
@@ -263,14 +236,10 @@ unverified or potentially false and referred for governance review.
 
 ### Hotfix variation
 
-A change that must reach `master` outside the theme cycle may bypass staging.
-The Project Maintainer coordinates with the responsible Component Maintainer;
-the direct-to-`master` records remain required, but review may be expedited.
-Urgency does not qualify a change for Trivial Update direct approval. A hotfix
-may use that review type only when its entire final state independently meets
-the eligibility rules above. Otherwise Live QA covers every affected module,
-and its outcome controls merge. It need not contain a separate question for
-each module.
+A hotfix may bypass theme staging. The Project Maintainer coordinates with
+the responsible Component Maintainer, and review may be expedited. Normal
+reports, QA, and approvals still apply. Urgency alone does not qualify it for
+Trivial Update. Live QA must cover every affected module.
 
 ## 4. Project, release, and RFC governance
 
@@ -291,6 +260,23 @@ stricter, but must preserve these requirements:
 2. A major or breaking public API change must be proposed to the community and
    discussed at an internal meeting before approval.
 
+### Policy amendments and commencement
+
+Changes to this policy, or to its rules in linked documents, need explicit
+approval from every Project Maintainer. Record the final text and each
+approval in the PR.
+
+After approval, publish the proposal, notify all Family Maintainers, and wait
+seven days. A Family Maintainer's objection blocks adoption. After recording
+its resolution or withdrawal, restart the seven days. If the proposal's
+meaning changes, repeat approval and notice.
+
+The new rules take effect 14 days after the PR is merged. Until then, keep
+the old policy available and in use, and mark the new text as pending. Record
+the notice, merge, and start times in UTC, and the merge commit, in the PR.
+Publishing the same text when it takes effect does not restart the wait.
+Existing review and FDS rules still apply.
+
 ## 5. AI declarations
 
 FDS supports AI-assisted and AI-copilot development. The human responsible
@@ -299,14 +285,17 @@ design and implementation, regardless of which tools helped produce it. They
 must also be able to modify, test, and debug the work without asking an AI
 system to reconstruct it for them.
 
-FDS does not scan code for an "AI rate," estimate the percentage of code
-generated by AI, or use such a percentage as a merge criterion. AI tiers
-describe the kind of collaboration, not the amount of generated text. Merge
-review instead uses every required or voluntarily submitted Update Report,
-the applicable QA review type, technical review, and required CI to assess the
-design rationale, semantics, risks, compatibility, and the responsible human's
-command of the code. This careful process is how FDS makes human accountability
-and its engineering philosophy visible to other contributors.
+AI-use declarations belong in the Update Report's AI-assistance fields, not
+in commit messages. Do not add AI-use notices, AI-tool attribution, or AI
+co-author declarations to commit subjects, bodies, or trailers. Commit
+messages describe the actual change and its technical rationale; accurate
+human authorship, human co-author credit, and sign-off information are retained.
+This rule applies prospectively from its effective timestamp and does not
+require rewriting already-published commit history.
+
+FDS does not measure an AI-generated code percentage or use one to decide
+merges. AI tiers describe the kind of help used. Reports, QA, review, and CI
+assess the design and the responsible person's understanding.
 
 | Tier | Definition |
 | --- | --- |
