@@ -1,6 +1,6 @@
 [package]
 name = "hotaru_trans"
-version = "0.8.6"
+version = "0.8.7"
 edition = "2024"
 authors = ["Redstone <redstone@fds.moe>"]
 description = "Procedural macros for Hotaru framework"
@@ -11,12 +11,16 @@ categories = ["development-tools::procedural-macro-helpers", "web-programming"]
 keywords = ["hotaru", "macros", "proc-macro", "web-framework", "dsl"]
 
 [dependencies]
-hotaru_core = { path = "../hotaru_core", version = "=0.8.6" }
+hotaru_core = { path = "../hotaru_core", version = "=0.8.7" }
 cfg-if = "1.0" 
 ctor = { version = "0.4.0", optional = true }
 
 [dev-dependencies]
 proc-macro2 = "1"
+# Path-only (no `version`) so `cargo publish` strips them: `hotaru` depends on
+# `hotaru_trans`, so a versioned pin would require it on crates.io first.
+hotaru_http = { path = "../hotaru_http" }
+hotaru = { path = "../hotaru", default-features = false }
 
 [features]
 default = ["trans", "auto-reg"]
