@@ -2,19 +2,6 @@
 
 Thank you for your interest in contributing to Hotaru. We're excited to build this framework together with the community.
 
-## Development Status
-
-Hotaru is currently in active development (0.8.x). The following areas are still being built:
-
-### In Development
-
-- **Homepage (fds.rs)** - Our official website is under construction
-- **Tutorial & Documentation** - Comprehensive guides and examples are being written
-- **API Documentation** - Detailed docs for all public APIs
-- **Example Projects** - Real-world application examples
-- **Backend crate documentation** - Tokio runtime/IO backends now live outside `hotaru_core`, and the feature model needs clear user-facing examples
-- **Embedded / no_std support** - Core is being prepared for no_std targets; embedded-io adapters are experimental and real Embassy wiring is deferred
-
 ## How You Can Help
 
 We welcome contributions in the following areas:
@@ -52,42 +39,6 @@ We welcome contributions in the following areas:
 - **QQ Group**: 860691370
 - **Join FDS**: https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAC6BwJ5UQ0lQUzdMTjhGR1g3SElLTFdHQUlJV0hFMS4u
 
-## Areas Needing Help
-
-### High Priority
-1. **Tutorial Documentation** - Step-by-step guides for:
-   - Basic HTTP server setup
-   - Middleware creation and usage
-   - Session management
-   - Custom protocol implementation
-   - Custom `TransportSpec` / `RuntimeSpec` implementations
-   - Feature selection (`tokio`, `io_futures`, `io_embedded`, `spawn_send`, `spawn_local`)
-
-2. **Homepage Development** - Help build fds.rs:
-   - Landing page design
-   - Documentation hosting
-   - Interactive examples
-   - API reference browser
-
-3. **Example Applications**:
-   - Blog/CMS system
-   - REST API backend
-   - Real-time chat application
-   - File sharing service
-   - Authentication & authorization examples
-
-### Medium Priority
-4. **Performance Benchmarks**
-   - Compare with other Rust frameworks
-   - Identify optimization opportunities
-   - Create benchmark suite
-
-5. **Testing**
-   - URL routing edge cases
-   - Middleware chain testing
-   - Integration tests
-   - Feature-matrix checks for default Tokio, no-default facade builds, and core-only builds
-
 ## Pull request workflow
 
 This is the contributor-facing workflow derived from
@@ -116,8 +67,10 @@ and take responsibility for understanding the contributed work and for its
 validation, required records, review, QA, and approvals. The original author's
 authorship remains credited.
 
-This route lowers the cost of contributing or handing off work; it does not
-bypass the quality gates for `theme/xxx` or `master`.
+#### Static-resource hosting route
+
+Use Hotaru's `asset` branch for images and other static media, as defined in
+[the asset branch section](./GOVERNANCE.md#asset-branch).
 
 #### Governed integration route
 
@@ -126,29 +79,13 @@ working branch and target either an open `theme/xxx` branch or `master`. If you
 own a nested theme, target its parent theme. Final theme and permitted
 `master`-sync PRs use their existing branches. Look up every affected Family,
 Component, maintainer, and AI tier in [GOVERNANCE.md](./GOVERNANCE.md). Identify
-the assigned reviewer from the review order in
-[POLICY.md Chapter 2](./POLICY.md#2-roles-and-ownership) and note every required
+the reviewer for the target branch in
+[Review assignment](./POLICY.md#review-assignment) and note every required
 cross-family approval.
-
-These records apply:
-
-| Source and target | Update Report | QA review record |
-| --- | --- | --- |
-| Personal working branch to `theme/xxx` | Required | Required |
-| Personal working branch to `master` | Required | Required |
-| Nested theme branch to its parent theme | Required | Required |
-| `theme/xxx` directly to `master` | Optional | Required |
-| `master` to `theme/xxx` for the permitted final sync | Required | Required |
 
 Each QA review record uses Live QA or, when the entire PR qualifies under
 Policy, Trivial Update direct approval. Trivial Update waives only the live
 session and supplementary question sheets.
-
-If you are a Contributor and cannot own the required report or, when Live QA is
-required, answer it, ask another Contributor or Maintainer to carry the work
-from their personal working branch. They become the PR owner and take
-responsibility for every included change and record; your original authorship
-remains credited.
 
 ### 2. Prepare a reviewable change
 
@@ -158,9 +95,14 @@ from semantic changes. Aim for approximately ten Update Report units in a
 personal-branch PR. Split independent changes whenever each resulting branch
 can still pass its checks.
 
-Write clear commit messages, add tests for new behavior, and update
-documentation when an API or contract changes. Do not commit directly to
-`theme/xxx` or `master`.
+Keep commit messages short, concise, and focused only on the current change.
+Write clear commit messages about the technical change, add tests for new
+behavior, and update documentation when an API or contract changes. Keep
+AI-use declarations and AI-tool/co-author notices out of commit messages and
+trailers; disclose applicable AI assistance in the Update Report instead.
+Preserve accurate human authorship and sign-off credit. Do not rewrite existing
+published history solely to remove older AI-use declarations. Do not commit
+directly to `theme/xxx` or `master`.
 
 ### 3. Validate the proposed branch state
 
@@ -203,15 +145,20 @@ needed. Follow the
 [Update Report specification](./governance/forms/README.md#update-report).
 
 For a personal-branch or nested-theme PR, create an entry for each report unit
-and list every unit in a permitted group. For a voluntary consolidated
-theme report or the permitted final `master`-to-theme sync, record integration
-decisions and risks instead of repeating definition-level entries already
-reviewed in constituent PRs or on `master`.
+and list every unit in a permitted group.
+
+For a consolidated `theme/xxx`-to-`master` report, give an overview of all work
+in the theme, with one entry per general idea or module. Explain what changed,
+why, and how it was checked. The form does not need a list of every PR or
+definition. Keep PR links and author details in the final PR.
+
+For the permitted final `master`-to-theme sync, retain the existing
+integration-decision and risk entries identifying relevant changes already
+reviewed on `master`.
 
 Complete every page by hand in ink and without AI assistance. Sign the cover
 only after the detail pages are complete, then make the complete report
-available to the assigned reviewer before review. A final
-`theme/xxx`-to-`master` PR may omit its optional consolidated report entirely.
+available to the assigned reviewer before review.
 
 For an eligible Trivial Update, a required report remains required but may
 group the entire PR as one unit. Record only the changed scope, classification,
@@ -242,13 +189,10 @@ git show --remerge-diff <merge-commit>
 ```
 
 The first command must produce no direct theme commits. For a cross-family
-or multi-component PR, follow the designation rule in
-[POLICY.md Chapter 2](./POLICY.md#2-roles-and-ownership): the assigned
+or multi-component PR, follow the rules in
+[Review assignment](./POLICY.md#review-assignment): the assigned
 reviewer leads and keeps the record. For Live QA, other affected maintainers
 may co-question within their areas.
-With the assigned reviewer's consent, a Maintainer or project Contributor may
-join as a co-reviewer to learn the QA process, even before becoming familiar
-with the repository. The assigned reviewer continues to lead the QA.
 
 ### 7. Complete the QA review
 
@@ -259,10 +203,6 @@ For Live QA, meet on a real-time platform and attach at least one copy of
 [`qa_sup.pdf`](./governance/forms/qa_sup.pdf), with additional copies as needed.
 The PR owner answers without AI assistance and does not complete the QA record.
 The questioner completes the record by hand in ink and without AI assistance.
-Questions should follow risk and understanding rather than mechanically
-matching one question to each report entry. Select one final decision. Further
-QA requires a new round and record; a decision to close prevents merge and ends
-that PR.
 
 For Trivial Update direct approval, do not hold a live session or attach
 question sheets. The reviewer completes both fixed pages, records why the
@@ -290,8 +230,10 @@ authority. Unresolved required changes block the merge.
 ### 9. Obtain approval and merge
 
 Confirm required reports, CI, independent approval, an approving QA record, and
-all cross-family approvals. A maintainer cannot be the sole approver of their
-own change.
+all cross-family approvals. The PR author cannot approve their own PR.
+
+Any Project Maintainer may merge a final `theme/xxx`-to-`master` PR after all
+required checks and approvals pass, even if they authored it or a staged PR.
 
 Merge personal-branch and nested-theme PRs into `theme/xxx` with merge commits
 that preserve authorship; do not squash them. A theme may sync from `master`
@@ -354,11 +296,8 @@ For framework code style and formatting requirements, see
 
 ## Project Roadmap
 
-### 0.8.6 (Current)
-- Core/backend split: Tokio runtime and IO backends live in sibling crates (`hotaru_rt_tokio`, `hotaru_io_tokio`, `hotaru_io_futures`, `hotaru_io_embedded`)
-- `hotaru_core` keeps only platform/sync (`std` / `embedded`) and task-mobility (`spawn_send` / `spawn_local`) feature axes
-- no_std / embedded groundwork (experimental; real Embassy wiring deferred)
-- HTTP/TLS hardening and documentation
+### 0.8.x (Current)
+- Security patches only.
 
 ### 0.9.0
 - UDP support
@@ -372,9 +311,3 @@ For framework code style and formatting requirements, see
 ## License
 
 By contributing to Hotaru, you agree that your contributions will be licensed under the MIT License.
-
-## Thank You
-
-Your contributions make Hotaru better for everyone. Whether you fix a typo, write documentation, or implement a major feature, every contribution is valuable.
-
-Let's build something great together.

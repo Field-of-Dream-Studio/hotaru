@@ -7,13 +7,18 @@ succession rules are defined in [POLICY.md](./POLICY.md).
 
 **Project Maintainer**: [@Redstone-D](https://github.com/Redstone-D)
 
+## bug-fix branch
+
 `bug-fix` is a Maintainer-owned personal working branch open to PRs from
 anyone. PRs targeting it are outside the governed procedure in `POLICY.md`.
 
-## Role eligibility
+## asset branch
 
-Eligibility does not confer a role; current appointments are recorded in this
-registry.
+The `asset` branch stores Hotaru images and other static resources. A Project
+Maintainer or their delegates manage uploads. Link to these resources by URL;
+do not merge this branch into `theme/xxx` or `master`.
+
+## Role eligibility
 
 | Role | Eligibility |
 | --- | --- |
