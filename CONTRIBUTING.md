@@ -95,6 +95,7 @@ from semantic changes. Aim for approximately ten Update Report units in a
 personal-branch PR. Split independent changes whenever each resulting branch
 can still pass its checks.
 
+Keep commit messages short, concise, and focused only on the current change.
 Write clear commit messages about the technical change, add tests for new
 behavior, and update documentation when an API or contract changes. Keep
 AI-use declarations and AI-tool/co-author notices out of commit messages and
