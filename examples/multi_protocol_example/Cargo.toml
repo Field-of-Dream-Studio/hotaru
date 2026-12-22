@@ -6,8 +6,8 @@ publish = false
 build = "build.rs"
 
 [dependencies]
-hotaru = { version = "=0.8.6", path = "../../hotaru" }
-htmstd = { path = "../../htmstd", version = "=0.8.6" }
+hotaru = { version = "=0.8.7", path = "../../hotaru" }
+htmstd = { path = "../../htmstd", version = "=0.8.7" }
 ctor = "0.4.0"
 once_cell = "1.17"
 tokio = { version = "1", features = ["full"] }

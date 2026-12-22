@@ -1,6 +1,6 @@
 # Hotaru HTTP/1.1 Guide
 
-This guide documents the current HTTP API in the Hotaru 0.8.6 candidate. For
+This guide documents the current HTTP API in the Hotaru 0.8.7 release. For
 project creation and the canonical server shape, start with the
 [Hotaru Quickstart](../QUICK_TUTORIAL.md).
 
@@ -236,22 +236,21 @@ HTTPS is opt-in:
 
 ```toml
 [dependencies]
-hotaru = { version = "0.8.5", features = ["https"] }
+hotaru = { version = "0.8.7", features = ["https"] }
 ```
 
 HTTP body compression is also opt-in and is not part of the default build:
 
 ```toml
 [dependencies]
-hotaru = { version = "0.8.5", features = ["http_compression"] }
+hotaru = { version = "0.8.7", features = ["http_compression"] }
 ```
 
-The version numbers above track the latest published release. They are changed
-to `0.8.6` only when the release candidate is frozen for publication.
+The version numbers above track the latest published release.
 
 ## 8. HTTP/1.1 framing and persistence
 
-The 0.8.6 candidate adds regression coverage for these observable behaviors:
+Hotaru 0.8.6 and 0.8.7 add regression coverage for these observable behaviors:
 
 - conflicting repeated `Content-Length` values are rejected;
 - `Content-Length` combined with `Transfer-Encoding` is rejected;
@@ -262,7 +261,14 @@ The 0.8.6 candidate adds regression coverage for these observable behaviors:
 - repeated and comma-separated `Connection` values are tokenized;
 - `close` wins over `keep-alive`;
 - HTTP/1.1 is persistent by default, while HTTP/1.0 requires explicit
-  `keep-alive`.
+  `keep-alive`;
+- malformed request lines, invalid method bytes, and malformed header field
+  lines are rejected instead of normalized;
+- HTTP/1.1 requests without a valid `Host` are rejected, and unsupported HTTP
+  versions receive `505 HTTP Version Not Supported`;
+- `HttpSafety` limits are enforced before endpoint middleware and handlers;
+- `Content-Length` is derived after content coding, and responses without a
+  `Date` header get one generated.
 
 These corrections do not imply that every HTTP/1.1 edge case is implemented.
 In particular, do not manually request outgoing chunked serialization, and do

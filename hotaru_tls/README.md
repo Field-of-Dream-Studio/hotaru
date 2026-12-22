@@ -31,4 +31,4 @@ Enable on the `hotaru` umbrella with `features = ["https"]` (which forwards to `
 
 ## Version
 
-`0.8.6`. Depends on `hotaru_core = 0.8.6` and `hotaru_io_tokio = 0.8.6`.
+`0.8.7`. Depends on `hotaru_core = 0.8.7` and `hotaru_io_tokio = 0.8.7`.

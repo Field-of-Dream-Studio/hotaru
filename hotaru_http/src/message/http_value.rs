@@ -1,9 +1,15 @@
-﻿#![allow(non_snake_case)]
+#![allow(non_snake_case)]
 #![allow(non_camel_case_types)]
 
+use crate::start_line::StartLineError;
 use hotaru_lib::url_encoding::*;
 use std::{collections::HashMap, hash::Hash};
 
+/// A parsed HTTP version identifier.
+///
+/// Recognising a version here does not imply that the active protocol
+/// implementation supports that version's wire format. Each protocol must
+/// enforce its own supported-version set before dispatching a message.
 #[derive(Debug, Clone)]
 pub enum HttpVersion {
     Http09,
@@ -55,6 +61,7 @@ pub enum HttpMethod {
     PATCH,
     TRACE,
     CONNECT,
+    Extension(String),
     UNKNOWN,
 }
 
@@ -70,6 +77,7 @@ impl HttpMethod {
             HttpMethod::PATCH => "PATCH".to_string(),
             HttpMethod::TRACE => "TRACE".to_string(),
             HttpMethod::CONNECT => "CONNECT".to_string(),
+            HttpMethod::Extension(method) => method.clone(),
             _ => "UNKNOWN".to_string(),
         }
     }
@@ -87,6 +95,29 @@ impl HttpMethod {
             "CONNECT" => HttpMethod::CONNECT,
             _ => HttpMethod::UNKNOWN,
         }
+    }
+
+    pub fn parse(method: &str) -> Result<Self, StartLineError> {
+        fn is_valid_http_method_token(method: &str) -> bool {
+            !method.is_empty() && method.bytes().all(is_http_token_byte)
+        }
+
+        if !is_valid_http_method_token(method) {
+            return Err(StartLineError::InvalidMethodToken);
+        }
+
+        Ok(match method {
+            "GET" => HttpMethod::GET,
+            "POST" => HttpMethod::POST,
+            "PUT" => HttpMethod::PUT,
+            "DELETE" => HttpMethod::DELETE,
+            "HEAD" => HttpMethod::HEAD,
+            "OPTIONS" => HttpMethod::OPTIONS,
+            "PATCH" => HttpMethod::PATCH,
+            "TRACE" => HttpMethod::TRACE,
+            "CONNECT" => HttpMethod::CONNECT,
+            other => HttpMethod::Extension(other.to_string()),
+        })
     }
 
     pub fn get_full_list() -> Vec<HttpMethod> {
@@ -126,6 +157,17 @@ impl PartialEq<HttpMethod> for &HttpMethod {
     fn eq(&self, other: &HttpMethod) -> bool {
         **self == *other
     }
+}
+
+fn is_http_token_byte(byte: u8) -> bool {
+    matches!(
+        byte,
+        b'!' | b'#' | b'$' | b'%' | b'&' | b'\'' | b'*' | b'+'
+            | b'-' | b'.' | b'^' | b'_' | b'`' | b'|' | b'~'
+            | b'0'..=b'9'
+            | b'A'..=b'Z'
+            | b'a'..=b'z'
+    )
 }
 
 /// Represents HTTP status codes.
