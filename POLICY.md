@@ -187,25 +187,27 @@ subject to the final-theme review requirements above.
 
 Trivial Update direct approval waives only the live session and supplementary
 question sheets; it still requires an Update Report, independent review of the
-entire diff and applicable validation, applicable CI, affected-family approval,
-both completed and signed fixed QA record pages (recording the basis for
-classification), and record retention.
+entire diff (or, for a supplemental approval, the post-approval delta since the
+latest approved state) and applicable validation, applicable CI,
+affected-family approval, both completed and signed fixed QA record pages
+(recording the basis for classification), and record retention.
 
 Any change to the reviewed PR state after an approving Live QA or Trivial
 Update record invalidates that approval, including adding, removing, replacing,
 or rewriting commits, changing the target branch, or otherwise changing the
 reviewed diff, subject to one narrow exception: if a PR that already holds an
-approving Live QA record receives follow-up edits on the same target branch and
-the entire post-approval delta is independently eligible for Trivial Update
+approving Live QA or Trivial Update direct approval record (including one
+previously extended by a supplemental Trivial Update approval) receives
+follow-up edits on the same target branch and the entire post-approval delta
+since the latest approved state is independently eligible for Trivial Update
 direct approval (without conflict resolution or history rewrites affecting
-reviewed semantics), the prior approving Live QA record remains valid and
-retained. In that case, the PR owner submits a supplemental Update Report entry
-covering the delta, reruns applicable validation and CI, and obtains a
-supplemental Trivial Update direct approval record from the assigned reviewer.
-Any other post-approval change, any change to a final `theme/xxx`-to-`master`
-PR, or any uncertainty invalidates the prior approval and requires updated
-Update Report coverage, re-validation, and a new independent review and QA
-record.
+reviewed semantics), all prior approving records remain valid and retained. In
+that case, the PR owner submits a supplemental Update Report entry covering the
+delta, reruns applicable validation and CI, and obtains a supplemental Trivial
+Update direct approval record from the assigned reviewer. Any other
+post-approval change, any change to a final `theme/xxx`-to-`master` PR, or any
+uncertainty invalidates all prior approvals and requires updated Update Report
+coverage, re-validation, and a new independent review and QA record.
 
 ### Record submission
 
