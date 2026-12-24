@@ -46,8 +46,8 @@ and Project Maintainers.
 ## 3. Pull request governance
 
 This chapter is binding for PRs targeting `theme/xxx` or `master`.
-[CONTRIBUTING.md](./CONTRIBUTING.md#pull-request-workflow) provides the derived
-workflow and, where linked, incorporated engineering standards; the
+[PR workflow](./governance/PR_WORKFLOW.md#pull-request-workflow) provides the
+derived workflow and, where linked, incorporated engineering standards; the
 [form specification](./governance/forms/README.md) controls record structure,
 fields, and completion. This document controls conflicts concerning authority,
 applicability, approval, merge eligibility, retention, and enforcement.
@@ -70,8 +70,8 @@ but PR and record responsibility transfers.
 ### Change scope, branch history, and validation
 
 - Follow the applicable AI tier and
-  [code standards](./CONTRIBUTING.md#code-standards). Commit mechanical and
-  semantic changes separately.
+  [code standards](./governance/PR_WORKFLOW.md#code-standards). Commit
+  mechanical and semantic changes separately.
 - A personal-branch PR should contain approximately ten Update Report units.
   Split independently valid changes; coupling introduced to avoid splitting is
   forbidden.
