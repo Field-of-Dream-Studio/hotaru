@@ -301,11 +301,11 @@ design and implementation, regardless of which tools helped produce it. They
 must also be able to modify, test, and debug the work without asking an AI
 system to reconstruct it for them.
 
-Record AI-use declarations only in the Update Report's AI-assistance fields; do
-not add AI-use notices, AI-tool attribution, or AI co-author declarations to
-commit subjects, bodies, or trailers. Commit messages describe the actual
-change and its technical rationale, retaining accurate human authorship, human
-co-author credit, and sign-off information.
+For governed PRs, record AI-use declarations only in the Update Report's
+AI-assistance fields. Do not add AI-use notices, AI-tool attribution, or AI
+co-author declarations to commit subjects, bodies, or trailers. Commit messages
+describe the actual change and its technical rationale, retaining accurate
+human authorship, human co-author credit, and sign-off information.
 This rule applies prospectively from its effective timestamp and does not
 require rewriting already-published commit history.
 
@@ -326,6 +326,7 @@ specific declaration applies.
 
 Documentation-only and comment-only edits that do not alter program logic,
 contracts, or normative specifications are outside code AI-tier restrictions.
+This exemption does not waive AI-use disclosure for governed PRs.
 Other project-level work uses the assignment recorded in `GOVERNANCE.md`.
 
 ## 6. Eligibility and succession

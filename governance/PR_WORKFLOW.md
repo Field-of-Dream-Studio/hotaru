@@ -49,9 +49,9 @@ the reviewer for the target branch in
 [Review assignment](../POLICY.md#review-assignment) and note every required
 cross-family approval.
 
-Each QA review record uses Live QA or, when the entire PR qualifies under
-Policy, Trivial Update direct approval. Trivial Update waives only the live
-session and supplementary question sheets.
+Each QA review record uses Live QA or Trivial Update direct approval under
+Policy. Trivial Update waives only the live session and supplementary question
+sheets.
 
 ### 2. Prepare a reviewable change
 
@@ -129,17 +129,20 @@ Complete every page by hand in ink and without AI assistance. Sign the cover
 only after the detail pages are complete, then make the complete report
 available to the assigned reviewer before review.
 
-For an eligible Trivial Update, a required report remains required but may
-group the entire PR as one unit. Record only the changed scope, classification,
-why existing semantics and contracts are not altered, and relevant validation
-needed to establish eligibility and understand the change.
+For an eligible Trivial Update, a required report remains required. The changes
+covered by the review may be grouped as one unit: the whole PR for a normal
+approval, or the entire post-approval delta for a supplemental approval. Record
+the scope, classification, why existing semantics and contracts are not
+altered, and the relevant validation.
 
 ### 6. Complete independent review and select the review type
 
-The assigned reviewer independently reviews the complete diff, validation, and
-every required or voluntary Update Report. The reviewer selects Trivial Update
-direct approval only when the entire PR qualifies under Policy; otherwise the
-PR uses Live QA. For Live QA, the reviewer prepares questions privately.
+The assigned reviewer independently reviews the whole PR diff, applicable
+validation, and every required or voluntary Update Report. For a supplemental
+Trivial Update approval allowed by Policy, the review instead covers the entire
+post-approval delta since the latest approved state and its applicable
+validation. Select the review type under Policy. For Live QA, prepare questions
+privately.
 
 For a final theme PR, which cannot use Trivial Update direct approval, the
 reviewer also:
@@ -174,9 +177,11 @@ The PR owner answers without AI assistance and does not complete the QA record.
 The questioner completes the record by hand in ink and without AI assistance.
 
 For Trivial Update direct approval, do not hold a live session or attach
-question sheets. The reviewer completes both fixed pages, records why the
-complete PR qualifies, and signs the cover sheet. A final state that no longer
-qualifies must use Live QA.
+question sheets. The reviewer completes both fixed pages, states the scope and
+why the covered changes qualify in Scope and basis for classification, and
+signs the cover sheet. A normal record covers the whole PR; a supplemental
+record covers the entire post-approval delta since the latest approved state.
+If the covered changes do not qualify, use Live QA as required by Policy.
 
 For either review type, the assigned reviewer uploads the completed QA record
 through the pull request's review function, not as an ordinary comment.
