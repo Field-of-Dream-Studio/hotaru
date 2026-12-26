@@ -1,6 +1,6 @@
 # FDS Code Governance Policy
 
-**Effective 2026.12.27**
+**Effective 2027.01.09**
 
 ## 1. Scope and purpose
 
@@ -46,8 +46,8 @@ and Project Maintainers.
 ## 3. Pull request governance
 
 This chapter is binding for PRs targeting `theme/xxx` or `master`.
-[CONTRIBUTING.md](./CONTRIBUTING.md#pull-request-workflow) provides the derived
-workflow and, where linked, incorporated engineering standards; the
+[PR workflow](./governance/PR_WORKFLOW.md#pull-request-workflow) provides the
+derived workflow and, where linked, incorporated engineering standards; the
 [form specification](./governance/forms/README.md) controls record structure,
 fields, and completion. This document controls conflicts concerning authority,
 applicability, approval, merge eligibility, retention, and enforcement.
@@ -56,14 +56,9 @@ policy exception.
 
 ### Applicability and required records
 
-All PRs to `theme/xxx` or `master` require an Update Report and a QA review record.
-
-Each required QA review record uses exactly one review type: Live QA, or
-Trivial Update direct approval when the entire PR is eligible under this
-chapter. Trivial Update waives only the live session and supplementary question
-sheets. It does not waive an Update Report required by the table, independent
-review, applicable CI, affected-family approval, the completed and signed fixed
-QA record pages, or record retention.
+All PRs to `theme/xxx` or `master` require an Update Report and a QA review
+record. Each QA review record uses exactly one review type: Live QA, or Trivial
+Update direct approval when the entire PR qualifies under this chapter.
 
 Personal-to-personal merges are outside this procedure. When the work is
 later submitted to `theme/xxx` or `master`, all requirements here apply.
@@ -75,8 +70,8 @@ but PR and record responsibility transfers.
 ### Change scope, branch history, and validation
 
 - Follow the applicable AI tier and
-  [code standards](./CONTRIBUTING.md#code-standards). Commit mechanical and
-  semantic changes separately.
+  [code standards](./governance/PR_WORKFLOW.md#code-standards). Commit
+  mechanical and semantic changes separately.
 - A personal-branch PR should contain approximately ten Update Report units.
   Split independently valid changes; coupling introduced to avoid splitting is
   forbidden.
@@ -122,8 +117,8 @@ scope, why it qualifies, and how it was checked.
 | Other | Follow the branch owner's rules; this procedure does not apply |
 
 The reviewer must understand the work and must not be the PR author.
-For a PR from a theme branch, authors of child PRs may review and approve it.
-For other governed PRs, the reviewer must not have authored the reviewed work.
+Except that authors of child PRs may review and approve a PR from a theme
+branch, the reviewer must not have authored the reviewed work.
 
 "Assigned reviewer" means the reviewer for this PR, not an appointment to
 the formal Reviewer or Steward role.
@@ -170,43 +165,66 @@ final decision:
 #### Trivial Update direct approval
 
 The assigned reviewer may use Trivial Update direct approval only when the
-entire PR consists exclusively of one or more of the following:
+final PR state consists exclusively of one or more of the following (except for
+the post-approval incremental delta rule below, mixed changes are ineligible,
+and uncertainty requires Live QA):
 
 1. Typo or editorial fixes that do not change meaning, public or stable
    identifiers, interfaces, or observable behavior.
-2. Test-only additions or corrections, including local fixtures or helpers,
-   that verify existing behavior without changing production-compiled code,
-   shared test infrastructure, production build behavior, CI configuration,
-   dependencies, or any documented contract.
+2. Test-only additions or corrections (including local fixtures or helpers)
+   that verify existing behavior without changing production-compiled code or
+   shared test infrastructure.
 3. Corrections to non-normative documentation that do not change an API,
-   behavior guarantee, requirement, security statement, release rule, or
-   governance rule.
+   behavior guarantee, or requirement.
 
-The PR must not alter program semantics, any existing public or internal
-contract, production build configuration, dependency resolution, security
-properties, release processes, governance requirements, or CI workflow
-configuration.
-Mixed trivial and non-trivial changes are ineligible. Trivial Update direct
-approval is unavailable for a final
+Additionally, the PR must not alter program semantics, any public, internal, or
+documented contract, production build behavior or configuration, dependencies
+or dependency resolution, security properties or statements, release processes
+or rules, governance rules or requirements, or CI configuration. It is also
+unavailable for a final
 `theme/xxx`-to-`master` PR, the permitted final `master`-to-theme sync, or work
-subject to the final-theme review requirements above. Uncertainty requires Live
-QA.
+subject to the final-theme review requirements above.
 
-Trivial Update direct approval uses both fixed QA record pages without a live
-session or supplementary question sheets. The reviewer checks the entire diff
-and applicable validation, records the basis for classification, signs the
-record, and thereby directly approves the QA review. If the final PR state is
-not entirely eligible, it must use Live QA.
+Trivial Update direct approval waives only the live session and supplementary
+question sheets; it still requires an Update Report, independent review of the
+entire diff (or, for a supplemental approval, the post-approval delta since the
+latest approved state) and applicable validation, applicable CI,
+affected-family approval, both completed and signed fixed QA record pages
+(recording the basis for classification), and record retention.
 
 Any change to the reviewed PR state after an approving Live QA or Trivial
-Update record invalidates that approval. This includes adding, removing,
-replacing, or rewriting commits, changing the target branch, or otherwise
-changing the reviewed diff. The PR owner updates or replaces affected Update
-Report coverage, reruns applicable validation and CI, and returns the PR to the
-assigned reviewer for a new independent review and applicable QA record.
+Update record invalidates that approval, including adding, removing, replacing,
+or rewriting commits, changing the target branch, or otherwise changing the
+reviewed diff, subject to one narrow exception: if a PR that already holds an
+approving Live QA or Trivial Update direct approval record (including one
+previously extended by a supplemental Trivial Update approval) receives
+follow-up edits on the same target branch and the entire post-approval delta
+since the latest approved state is independently eligible for Trivial Update
+direct approval (without conflict resolution or history rewrites affecting
+reviewed semantics), all prior approving records remain valid and retained. In
+that case, the PR owner submits a supplemental Update Report entry covering the
+delta, reruns applicable validation and CI, and obtains a supplemental Trivial
+Update direct approval record from the assigned reviewer. Any other
+post-approval change, any change to a final `theme/xxx`-to-`master` PR, or any
+uncertainty invalidates all prior approvals and requires updated Update Report
+coverage, re-validation, and a new independent review and QA record.
 
-The assigned reviewer uploads the completed QA record through the pull
-request's review function. It must not be posted as an ordinary comment.
+### Record submission
+
+The PR owner must submit each completed Update Report in the pull request
+description or as a top-level PR comment before review, either as an attached
+file or as a persistent link accessible to project maintainers. Supplemental or
+replacement Update Reports must be posted in a new top-level comment rather
+than editing or overwriting an earlier file or link, so superseded reports
+remain traceable in the PR timeline.
+
+For both Live QA and Trivial Update direct approval, the assigned reviewer must
+submit each completed QA record through the pull request's review function,
+either as an attached file or as a persistent link accessible to project
+maintainers. A QA record must not be posted as an ordinary comment.
+
+Any linked record must remain accessible to maintainers for the retention
+period and must not be silently modified or replaced in place.
 
 ### Findings, approval, and merge
 
@@ -223,6 +241,11 @@ Theme branches accept only authorship-preserving merge commits from personal
 or nested-theme PRs and one final PR-based merge commit from `master`; squash
 merges are forbidden.
 
+An issue may be closed after its fix passes the required review and checks and
+is merged into a `theme/xxx` branch or `master`. Link the fixing PR and name
+the branch when closing; closing an issue on a `theme/xxx` merge does not
+imply final acceptance into `master`.
+
 ### Record retention
 
 The PR owner keeps each original Update Report, and the assigned reviewer keeps
@@ -234,18 +257,12 @@ unnecessary.
 Failure to retain or produce a requested original may cause it to be treated as
 unverified or potentially false and referred for governance review.
 
-### Hotfix variation
-
-A hotfix may bypass theme staging. The Project Maintainer coordinates with
-the responsible Component Maintainer, and review may be expedited. Normal
-reports, QA, and approvals still apply. Urgency alone does not qualify it for
-Trivial Update. Live QA must cover every affected module.
-
 ## 4. Project, release, and RFC governance
 
-Project-level scope, reviewers, component ownership, and AI assignments are
-recorded in [GOVERNANCE.md](./GOVERNANCE.md). Examples inherit the ownership and
-AI declaration of the components they demonstrate.
+Repository scope, reviewers, family and component ownership, and AI assignments
+are recorded in [GOVERNANCE.md](./GOVERNANCE.md); items outside existing
+families are grouped into a dedicated family there. Examples inherit the
+ownership and AI declaration of the components they demonstrate.
 
 Release scope, readiness, and timing are decided at the Wednesday and Sunday
 coordination meetings under the
@@ -271,7 +288,7 @@ seven days. A Family Maintainer's objection blocks adoption. After recording
 its resolution or withdrawal, restart the seven days. If the proposal's
 meaning changes, repeat approval and notice.
 
-The new rules take effect 14 days after the PR is merged. Until then, keep
+The new rules take effect 7 days after the PR is merged. Until then, keep
 the old policy available and in use, and mark the new text as pending. Record
 the notice, merge, and start times in UTC, and the merge commit, in the PR.
 Publishing the same text when it takes effect does not restart the wait.
@@ -285,11 +302,11 @@ design and implementation, regardless of which tools helped produce it. They
 must also be able to modify, test, and debug the work without asking an AI
 system to reconstruct it for them.
 
-AI-use declarations belong in the Update Report's AI-assistance fields, not
-in commit messages. Do not add AI-use notices, AI-tool attribution, or AI
-co-author declarations to commit subjects, bodies, or trailers. Commit
-messages describe the actual change and its technical rationale; accurate
-human authorship, human co-author credit, and sign-off information are retained.
+For governed PRs, record AI-use declarations only in the Update Report's
+AI-assistance fields. Do not add AI-use notices, AI-tool attribution, or AI
+co-author declarations to commit subjects, bodies, or trailers. Commit messages
+describe the actual change and its technical rationale, retaining accurate
+human authorship, human co-author credit, and sign-off information.
 This rule applies prospectively from its effective timestamp and does not
 require rewriting already-published commit history.
 
@@ -299,18 +316,18 @@ assess the design and the responsible person's understanding.
 
 | Tier | Definition |
 | --- | --- |
-| **Forbidden** | Code design, proofs, program semantics, and novel implementation logic are human-authored. Documentation-only AI assistance is outside AI usage. |
-| **Author-Owned** | AI may assist with drafts or completion; the human owns the design and committed work. |
-| **Human-Led** | The human writes the structure and load-bearing logic; AI may assist with helpers and boilerplate. |
+| **Forbidden** | Code design, proofs, program semantics, and novel implementation logic are human-authored. |
+| **Author-Owned** | The human writes the structure and load-bearing logic; AI may assist with helpers and boilerplate. |
+| **Human-Led** | AI may assist with drafts or completion; the human owns the design and committed work. |
 | **Co-Authored** | AI may assist with design and implementation; the human must fully internalize the result. |
 
 Each Family Maintainer chooses and updates the declarations for components in
-their family. When scopes inside one component use different tiers, the more
-specific declaration applies. The per-component tier assignments are recorded
-in [GOVERNANCE.md](./GOVERNANCE.md).
+their family; when scopes inside one component use different tiers, the more
+specific declaration applies.
 
-A documentation-only project-level change uses the **Forbidden** tier. Other
-project-level work uses the assignment recorded in `GOVERNANCE.md`.
+Documentation-only and comment-only edits that do not alter program logic,
+contracts, or normative specifications are outside code AI-tier restrictions.
+This exemption does not waive AI-use disclosure for governed PRs.
 
 ## 6. Eligibility and succession
 

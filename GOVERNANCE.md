@@ -31,16 +31,11 @@ do not merge this branch into `theme/xxx` or `master`.
 **Short names** in the tables below are the values to write in the `Families:`
 and `Components:` fields of the Update Report and QA record forms.
 
-## Project-level scope
-
-| Scope | Files and directories | Primary reviewers |
-| --- | --- | --- |
-| Repository governance and integration | Root workspace files, root documentation, `.github/**` | [@Redstone-D](https://github.com/Redstone-D), [@JerrySu5379](https://github.com/JerrySu5379) |
-
 ## Family overview
 
 | Short | Full family name | Family Maintainer |
 | --- | --- | --- |
+| Repo | Repository governance and integration | [@Redstone-D](https://github.com/Redstone-D) |
 | Trans | Core framework | [@Redstone-D](https://github.com/Redstone-D) |
 | Facade | Facade and tooling | [@JerrySu5379](https://github.com/JerrySu5379) |
 | Protocol | Protocol implementations | [@Redstone-D](https://github.com/Redstone-D) |
@@ -48,6 +43,22 @@ and `Components:` fields of the Update Report and QA record forms.
 | IO | I/O implementations | [@JerrySu5379](https://github.com/JerrySu5379) |
 
 ## Component ownership
+
+### Repo — Repository governance and integration
+
+The Project Maintainer serves as this family's Family Maintainer. It covers
+shared files in this repository that are not owned by another family.
+Examples remain with the components they demonstrate and are excluded here.
+
+**Family Maintainer:** [@Redstone-D](https://github.com/Redstone-D)
+
+**Primary reviewers:**
+[@Redstone-D](https://github.com/Redstone-D),
+[@JerrySu5379](https://github.com/JerrySu5379).
+
+| Short | Component | Files and directories | Component Maintainer |
+| --- | --- | --- | --- |
+| Integration | Shared repository files and automation | `.gitignore`, `Cargo.toml`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `CONTRIBUTOR_STYLE.md`, `GOVERNANCE.md`, `HOTARU_STYLE.md`, `LICENSE.txt`, `POLICY.md`, `QUICK_TUTORIAL.md`, `SECURITY.md`, `macro_ra.md`, `readme.md`, `.github/**`, `governance/**` | [@Redstone-D](https://github.com/Redstone-D) |
 
 ### Trans — Core framework
 
@@ -121,6 +132,7 @@ specific declaration applies. Tier definitions are in
 
 | Family | Component (scope) | Tier |
 | --- | --- | --- |
+| Repo | Integration | **Author-Owned** |
 | Trans | Defs (`app`, `connection`, `executable`, `protocol`) | **Author-Owned** |
 | Trans | Defs (remaining) | **Human-Led** |
 | Trans | DSL (`endpoint`, `outpoint`, `middleware`) | **Author-Owned** |

@@ -24,11 +24,10 @@ instructions so that printed forms remain usable offline.
 - Where several values apply, select or write every value. Separate multiple
   written values with commas; if the available line is insufficient, attach a
   clearly labeled continuation page and include it in the page count.
-- For project-level work that has no Family or Component assignment in
-  `GOVERNANCE.md`, write `N/A: project-level scope` in those two fields rather
-  than inventing an assignment. Select **Forbidden** for a documentation-only
-  project-level change; other project-level work uses the AI tier recorded in
-  `GOVERNANCE.md`.
+- For work outside other families' scopes, use the dedicated family and
+  component recorded in `GOVERNANCE.md`. Write their short names in the
+  Families and Components fields, and use the recorded AI tier for non-exempt
+  work. Do not invent assignments or infer a tier from the file type.
 - `Repository` identifies the repository containing the PR. `PR number` is the
   number assigned by that repository, and `Target branch` is the PR's base
   branch.
@@ -64,14 +63,19 @@ procedure.
 - **Role:** select the PR author's highest role applicable to any affected scope
   of this PR: Contributor, Reviewer or Steward, Component Maintainer, Family
   Maintainer, or Project Maintainer.
-- **Applicable AI tier(s):** every tier that applies to the affected scopes. A
-  documentation-only project-level change uses **Forbidden**.
-- **AI assistance used in this PR:** whether AI assisted the PR work. When the
-  answer is `Yes`, select every applicable category: Design, Code, and Tests.
-  Documentation-only AI assistance is outside AI usage. This disclosure
-  concerns the PR work; the report itself must still be completed without AI
-  assistance. See the [AI-declaration policy](../../POLICY.md#5-ai-declarations)
-  for disclosure requirements.
+- **Applicable AI tier(s):** list every tier that applies to non-exempt scopes.
+  If the whole PR contains only documentation or comment edits that do not
+  change program logic, contracts, or normative specifications, write
+  `N/A: exempt documentation/comments`. For a mixed PR, list the tiers for its
+  non-exempt scopes. Normative documentation follows its assigned tier.
+- **AI assistance used in this PR:** whether AI assisted any PR work, including
+  documentation or comments. The code-tier exemption does not waive disclosure.
+  When the answer is `Yes`, select every applicable category: Design, Code, and
+  Tests. For another category, write the accurate value, such as
+  `Documentation/comments`, beside the field under the existing write-in rule.
+  This disclosure concerns the PR work; the report itself must still be
+  completed without AI assistance. See the
+  [AI-declaration policy](../../POLICY.md#5-ai-declarations).
 
 Complete the declaration and signature only after every detail page is
 complete.
@@ -111,9 +115,11 @@ its existing integration-decision and risk model, including identification of
 relevant changes already reviewed on `master`. Personal-branch and nested-theme
 reports retain their definition-level rules.
 
-For a PR using Trivial Update direct approval, every otherwise required Update
-Report remains required. The entire PR may be grouped into one detail entry.
-That entry must identify every changed scope, classify the eligible trivial
+For Trivial Update direct approval, every otherwise required Update Report
+remains required. The changes covered by the review may be grouped into one
+entry: the whole PR for a normal approval, or the entire post-approval delta
+since the latest approved state for a supplemental approval. That entry must
+identify every changed scope within the review, classify the eligible trivial
 work, explain why existing semantics and contracts are not altered, and state
 the relevant validation. It may omit design discussion that cannot apply, but
 must write `N/A` with a reason rather than leaving a required field blank.
@@ -163,6 +169,12 @@ fixed pages without supplementary question sheets. The reviewer completes and
 signs the cover declaration only after page 2 and every applicable attached
 question sheet are complete.
 
+A normal QA record covers the whole current PR. Only a supplemental Trivial
+Update record allowed by Policy covers the entire post-approval delta since
+the latest approved state. This also applies to consecutive supplemental
+approvals. State that scope in the classification field; it defines the
+changes covered by the record and its reviewer declaration.
+
 ### Cover sheet fields
 
 - **Project, repository, PR number, target branch, and PR author:** identify
@@ -191,10 +203,12 @@ question sheet are complete.
   state its reason, and select whether follow-up is required. If **Yes** is
   selected, record the required follow-up separately in the space provided.
   The overall choices are **Sufficient**, **Partial**, and **Insufficient**.
-- **Trivial Update fields:** confirm that the entire PR consists only of one or
-  more of the enumerated eligible cases, then use **Basis for classification**
-  to state why it meets the applicable requirements in `POLICY.md`. The case
-  labels summarize the policy categories and do not expand their eligibility.
+- **Trivial Update fields:** confirm that the changes covered by this record
+  consist only of the enumerated eligible cases. In **Scope and basis for
+  classification**, state whether this is a normal review of the whole PR or a
+  supplemental review of the entire delta since the latest approved state,
+  then explain why those changes meet `POLICY.md`. The case labels summarize
+  the policy categories and do not expand their eligibility.
 
 ### Live QA question entry fields
 
