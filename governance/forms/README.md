@@ -24,10 +24,10 @@ instructions so that printed forms remain usable offline.
 - Where several values apply, select or write every value. Separate multiple
   written values with commas; if the available line is insufficient, attach a
   clearly labeled continuation page and include it in the page count.
-- For project-level work that has no Family or Component assignment in
-  `GOVERNANCE.md`, write `N/A: project-level scope` in those two fields rather
-  than inventing an assignment. For non-exempt project-level work, use the AI
-  tier recorded in `GOVERNANCE.md`; do not infer a tier from the file type.
+- For work outside other families' scopes, use the dedicated family and
+  component recorded in `GOVERNANCE.md`. Write their short names in the
+  Families and Components fields, and use the recorded AI tier for non-exempt
+  work. Do not invent assignments or infer a tier from the file type.
 - `Repository` identifies the repository containing the PR. `PR number` is the
   number assigned by that repository, and `Target branch` is the PR's base
   branch.

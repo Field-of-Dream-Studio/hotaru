@@ -1,6 +1,6 @@
 # FDS Code Governance Policy
 
-**Effective 2027.01.13**
+**Effective 2027.01.09**
 
 ## 1. Scope and purpose
 
@@ -259,9 +259,10 @@ unverified or potentially false and referred for governance review.
 
 ## 4. Project, release, and RFC governance
 
-Project-level scope, reviewers, component ownership, and AI assignments are
-recorded in [GOVERNANCE.md](./GOVERNANCE.md). Examples inherit the ownership and
-AI declaration of the components they demonstrate.
+Repository scope, reviewers, family and component ownership, and AI assignments
+are recorded in [GOVERNANCE.md](./GOVERNANCE.md); items outside existing
+families are grouped into a dedicated family there. Examples inherit the
+ownership and AI declaration of the components they demonstrate.
 
 Release scope, readiness, and timing are decided at the Wednesday and Sunday
 coordination meetings under the
@@ -327,7 +328,6 @@ specific declaration applies.
 Documentation-only and comment-only edits that do not alter program logic,
 contracts, or normative specifications are outside code AI-tier restrictions.
 This exemption does not waive AI-use disclosure for governed PRs.
-Other project-level work uses the assignment recorded in `GOVERNANCE.md`.
 
 ## 6. Eligibility and succession
 
