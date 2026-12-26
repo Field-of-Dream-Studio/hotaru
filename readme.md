@@ -454,10 +454,18 @@ For the complete patch-by-patch history, see
 | --- | --- |
 | Quick Tutorial | Youtube: https://www.youtube.com/watch?v=8pV-o04GuKk&t=6s <br> Bilibili: https://www.bilibili.com/video/BV1BamFB7E8n/ |
 
+## Contributing
+
+See the
+[contributor guide](https://github.com/Field-of-Dream-Studio/hotaru/blob/master/CONTRIBUTING.md)
+for the lightweight PR route, local setup, and checks.
+
 ## AI-assisted development
 
-Definitions and component declarations are maintained in
-[POLICY.md](https://github.com/Field-of-Dream-Studio/hotaru/blob/main/POLICY.md#5-ai-declarations).
+AI-tier definitions are maintained in
+[POLICY.md](https://github.com/Field-of-Dream-Studio/hotaru/blob/master/POLICY.md#5-ai-declarations).
+Current family and component AI-tier assignments are recorded in
+[GOVERNANCE.md](https://github.com/Field-of-Dream-Studio/hotaru/blob/master/GOVERNANCE.md#ai-tier-assignments).
 
 ## 📄 License
 
