@@ -106,6 +106,8 @@ fields, notation, and completion.
 For a Trivial Update, one report entry may cover the whole PR. State its
 scope, why it qualifies, and how it was checked.
 
+For test changes, explain their purpose and effect on coverage and validation.
+
 ### Independent review and QA review types
 
 #### Review assignment
@@ -166,14 +168,14 @@ final decision:
 
 The assigned reviewer may use Trivial Update direct approval only when the
 final PR state consists exclusively of one or more of the following (except for
-the post-approval incremental delta rule below, mixed changes are ineligible,
-and uncertainty requires Live QA):
+the post-approval incremental delta rule below, mixed trivial and non-trivial
+changes are ineligible, and uncertainty requires Live QA):
 
 1. Typo or editorial fixes that do not change meaning, public or stable
    identifiers, interfaces, or observable behavior.
-2. Test-only additions or corrections (including local fixtures or helpers)
-   that verify existing behavior without changing production-compiled code or
-   shared test infrastructure.
+2. Test-only changes, including additions, edits, and deletions of test cases
+   and local fixtures or helpers, that concern existing behavior and do not
+   change production-compiled code or shared test infrastructure.
 3. Corrections to non-normative documentation that do not change an API,
    behavior guarantee, or requirement.
 
@@ -314,6 +316,22 @@ FDS does not measure an AI-generated code percentage or use one to decide
 merges. AI tiers describe the kind of help used. Reports, QA, review, and CI
 assess the design and the responsible person's understanding.
 
+### AI-tier scope
+
+- **Technical and normative work** covers design, implementation, tests,
+  configuration, and documents that set behavior, contracts, security
+  requirements, or project rules. In such documents, requirements and rules
+  count as design and load-bearing logic.
+- **Non-normative reference material** is documentation, notes, or comments
+  that explain or record existing information, or make editorial corrections,
+  without changing those matters. It is not an authoritative specification or
+  acceptance criterion.
+
+These tiers apply to technical and normative work, including internal design
+or specification drafts intended to guide implementation or acceptance.
+Classify each change by its effect and authority, regardless of its location
+or intended audience.
+
 | Tier | Definition |
 | --- | --- |
 | **Forbidden** | Code design, proofs, program semantics, and novel implementation logic are human-authored. |
@@ -325,9 +343,10 @@ Each Family Maintainer chooses and updates the declarations for components in
 their family; when scopes inside one component use different tiers, the more
 specific declaration applies.
 
-Documentation-only and comment-only edits that do not alter program logic,
-contracts, or normative specifications are outside code AI-tier restrictions.
-This exemption does not waive AI-use disclosure for governed PRs.
+Non-normative reference material is exempt from AI-tier restrictions. This
+exemption does not waive human responsibility, required AI-use disclosure for
+governed PRs, or the rules requiring Update Reports and QA records to be
+completed without AI assistance.
 
 ## 6. Eligibility and succession
 

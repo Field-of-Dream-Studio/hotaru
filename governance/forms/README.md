@@ -63,16 +63,19 @@ procedure.
 - **Role:** select the PR author's highest role applicable to any affected scope
   of this PR: Contributor, Reviewer or Steward, Component Maintainer, Family
   Maintainer, or Project Maintainer.
-- **Applicable AI tier(s):** list every tier that applies to non-exempt scopes.
-  If the whole PR contains only documentation or comment edits that do not
-  change program logic, contracts, or normative specifications, write
-  `N/A: exempt documentation/comments`. For a mixed PR, list the tiers for its
-  non-exempt scopes. Normative documentation follows its assigned tier.
+- **Applicable AI tier(s):** list every tier assigned to the technical and
+  normative work covered by the PR. If the PR contains only non-normative
+  reference material, write `N/A: non-normative reference material`. For a mixed
+  PR, list the tiers for its technical and normative work. Classify changes
+  using the [AI-tier scope definitions](../../POLICY.md#ai-tier-scope).
 - **AI assistance used in this PR:** whether AI assisted any PR work, including
-  documentation or comments. The code-tier exemption does not waive disclosure.
-  When the answer is `Yes`, select every applicable category: Design, Code, and
-  Tests. For another category, write the accurate value, such as
-  `Documentation/comments`, beside the field under the existing write-in rule.
+  non-normative reference material. The exemption does not waive disclosure.
+  When the answer is `Yes`, select every applicable category: Design,
+  Implementation, Tests, and Reference material. Implementation includes code,
+  helpers, boilerplate, and configuration. Use Reference material for
+  non-normative explanations, notes, and comments; select Design for documents
+  that set requirements, contracts, or project rules. Use the existing write-in
+  rule for any other category.
   This disclosure concerns the PR work; the report itself must still be
   completed without AI assistance. See the
   [AI-declaration policy](../../POLICY.md#5-ai-declarations).
@@ -130,6 +133,9 @@ For that grouped entry, use **Work unit** to list every changed scope and select
 classification. Use **Justification of the approach** to explain why no
 existing semantics or contracts are altered and to record the relevant
 validation.
+
+For test changes, use **Justification of the approach** to explain their
+purpose and effect on coverage and validation.
 
 ### Detail entry fields
 
