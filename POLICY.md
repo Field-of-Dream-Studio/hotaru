@@ -343,9 +343,9 @@ Each Family Maintainer chooses and updates the declarations for components in
 their family; when scopes inside one component use different tiers, the more
 specific declaration applies.
 
-Non-normative reference material is exempt from AI-tier restrictions. This
-exemption does not waive human responsibility, required AI-use disclosure for
-governed PRs, or the rules requiring Update Reports and QA records to be
+Non-normative reference material is exempt from AI-tier restrictions and
+required AI-use disclosure for governed PRs. This exemption does not waive
+human responsibility or the rules requiring Update Reports and QA records to be
 completed without AI assistance.
 
 ## 6. Eligibility and succession

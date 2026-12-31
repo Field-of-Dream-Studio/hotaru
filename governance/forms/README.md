@@ -68,14 +68,15 @@ procedure.
   reference material, write `N/A: non-normative reference material`. For a mixed
   PR, list the tiers for its technical and normative work. Classify changes
   using the [AI-tier scope definitions](../../POLICY.md#ai-tier-scope).
-- **AI assistance used in this PR:** whether AI assisted any PR work, including
-  non-normative reference material. The exemption does not waive disclosure.
+- **AI assistance used in this PR:** whether AI assisted technical and normative
+  work in the PR. Assistance with non-normative reference material does not
+  count. If the PR contains only reference material, write
+  `N/A: non-normative reference material`.
   When the answer is `Yes`, select every applicable category: Design,
-  Implementation, Tests, and Reference material. Implementation includes code,
-  helpers, boilerplate, and configuration. Use Reference material for
-  non-normative explanations, notes, and comments; select Design for documents
-  that set requirements, contracts, or project rules. Use the existing write-in
-  rule for any other category.
+  Implementation, and Tests. Implementation includes code, helpers,
+  boilerplate, and configuration. Select Design for documents that set
+  requirements, contracts, or project rules. Use the existing write-in rule for
+  any other category.
   This disclosure concerns the PR work; the report itself must still be
   completed without AI assistance. See the
   [AI-declaration policy](../../POLICY.md#5-ai-declarations).
